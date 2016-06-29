@@ -45,5 +45,5 @@ Micro-framework should:
 Any other functionality should be handled by framework-agnostic composer 
 packages.
 
-Go to [manual](Content.md)
+Go to [content](Content)
 
