@@ -29,7 +29,11 @@ get 0.5 as a result.
 
 ## Json response ###
 
-How about making it an API EndPoint and post data as JSON. Try this. 
+How about making it an API EndPoint and post data as JSON. 
+Add attribute to @EndPoint annotation ContentType="application/json". 
+If you would like to limit request to POST type Method="POST": 
+
+Example. 
 
 ```php
 class Calculator {
@@ -64,21 +68,24 @@ request parameter.
 ### Request headers ###
 
 Headers can be handled by injecting request object. To do so type hint your
-endpoint variable with interface IAmRequest, e.g.
+endpoint variable with interface IHaveHeaders, e.g.
 
 ```php
-use AtomPie\Web\Boundary\IAmRequest;
+use AtomPie\Web\Boundary\IHaveHeaders;
 
 class Calculator {
     /**
      * @EndPoint(Method="POST", ContentType="application/json")
      */
-    public function divide($number1, $number2, IAmRequest $request) {
-        $header = $request->getHeader('Accept');
+    public function divide($number1, $number2, IHaveHeaders $requestHeaders) {
+        $header = $requestHeaders->getHeader('Accept');
         return $header->getValue();
     }
 }
 ```
+
+To read more about dependency injection such as IHaveHeaders objects
+read [dependency injection section](DependencyInjection)
 
 Some frequent functionality can be used by annotating the endpoint. 
 For example if you want to be sure that client (e.g. browser) accepts 
@@ -96,7 +103,7 @@ class Calculator {
 }
 ```
 
-### Error handling ###
+### Errors ###
 
 Errors and exceptions that occur in EndPoints will change the response
 status form 200 OK to 500 Internal Server Error. 

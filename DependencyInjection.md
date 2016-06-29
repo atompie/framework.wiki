@@ -2,13 +2,10 @@ Dependency Injection
 ====================
 
 If you method is dependent on some other infrastructure as database connection, 
-request, session, etc.  you will need a database repository provider, for example 
-UserRepositoryProvider. 
+request, session, etc.  you will need a database repository to be injected into
+EndPoint method. 
 
-Note that it depends on some configuration. It will be injected automatically during
-dependency configuration.
-
-## Global objects ##
+## Injecting global objects ##
 
 While programming you'll find that some variables are global. That means they should 
 be accessible to every EndPoint. AtomPie use global object to access global variables.
@@ -19,8 +16,8 @@ as interface to be sure that the code is not bound with the framework.
 
 ##  Interfaced globals ## 
 
-In order to inject global object use the following interfaces as type hints in EndPoint 
-parameters. 
+In order to inject global object use the following interfaces as type hints 
+in EndPoint method parameters. 
 
 | Global variable       | Interface/Class                             |
 |:----------------------|:--------------------------------------------|
