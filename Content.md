@@ -1,3 +1,8 @@
 Welcome to the framework wiki!
 
-We are still in the process of preparing the documentation.
+# Index
+
+* [Application separation](ApplicationSeparation.md)
+* [EndPoints](EndPoints.md)
+* [Dependency injection](DependencyInjection.md)
+* [Parameter validation](ParameterValidation.md)
