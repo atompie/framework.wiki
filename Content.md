@@ -2,7 +2,7 @@ Welcome to the framework wiki!
 
 # Index
 
-* [Application separation](ApplicationSeparation.md)
-* [EndPoints](EndPoints.md)
-* [Dependency injection](DependencyInjection.md)
-* [Parameter validation](ParameterValidation.md)
+* [Application separation](ApplicationSeparation)
+* [EndPoints](EndPoints)
+* [Dependency injection](DependencyInjection)
+* [Parameter validation](ParameterValidation)
