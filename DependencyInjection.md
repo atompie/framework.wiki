@@ -5,7 +5,7 @@ If you method is dependent on some other infrastructure as database connection,
 request, session, etc.  you will need a database repository to be injected into
 EndPoint method. 
 
-## Injecting global objects ##
+## Injecting global objects
 
 While programming you'll find that some variables are global. That means they should 
 be accessible to every EndPoint. AtomPie use global object to access global variables.
@@ -14,7 +14,7 @@ $_SESSION, $_ENV, etc. But we do not like globals, therefore we should use depen
 injection. Those global objects are part of the framework so they must be injected 
 as interface to be sure that the code is not bound with the framework.
 
-##  Interfaced globals ## 
+##  Interfaced globals
 
 In order to inject global object use the following interfaces as type hints 
 in EndPoint method parameters. 
@@ -29,6 +29,12 @@ in EndPoint method parameters.
 | Response              | \AtomPie\Web\Connection\Http\Response       |
 | Uploaded file         | \AtomPie\Web\Boundary\IUploadFile           |
 | EndPoint Url          | \AtomPie\Boundary\Core\Dispatch\IProvideUrl |
+
+Notice that some interfaces inherit from sub interfaces. For example 
+IAmRequest inherits IHaveHttpMethod, IHaveUrl, IHaveTimeOut, IHaveParams,
+IHaveHeaders, IHaveContent. So if you would like to use only some
+part of Request functionality you can type hint sub interface.
+
 
 To inject global object type hint it in EndPoint parameter. 
 See example below.
@@ -48,7 +54,7 @@ class User {
 }
 ```
 
-## Custom dependency ##
+## Custom dependency
 
 Despite global objects developer can create custom objects that can be 
 referenced in EndPoints.
@@ -115,7 +121,7 @@ Global objects can be injected into __build factory methods as well.
 Notice that __build method has param IAmApplicationConfig $oConfig which is 
 auto injected during UserRepository injection into EndPoint.
 
-## Custom dependency via providers ##
+## Custom dependency via providers
 
 There is also other way to add dependencies. It is via providers.
 Create provider class. Example below.
