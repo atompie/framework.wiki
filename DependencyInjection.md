@@ -14,7 +14,7 @@ $_SESSION, $_ENV, etc. But we do not like globals, therefore we should use depen
 injection. Those global objects are part of the framework so they must be injected 
 as interface to be sure that the code is not bound with the framework.
 
-##  Interfaced globals
+## Interfaced globals
 
 In order to inject global object use the following interfaces as type hints 
 in EndPoint method parameters. 
@@ -22,19 +22,18 @@ in EndPoint method parameters.
 | Global variable       | Interface/Class                             |
 |:----------------------|:--------------------------------------------|
 | Request               | \AtomPie\Web\Boundary\IAmRequest            |
+| Response              | \AtomPie\Web\Connection\Http\Response       |
 | Session               | \AtomPie\Web\Boundary\IAmSession            |
+| Environment variables | \AtomPie\Web\Boundary\IAmEnvironment        |
+| Uploaded file         | \AtomPie\Web\Boundary\IUploadFile           |
 | Framework Config      | \AtomPie\Boundary\Core\IAmFrameworkConfig   |
 | Application Config    | \AtomPie\Boundary\Core\IAmApplicationConfig |
-| Environment variables | \AtomPie\Web\Boundary\IAmEnvironment        |
-| Response              | \AtomPie\Web\Connection\Http\Response       |
-| Uploaded file         | \AtomPie\Web\Boundary\IUploadFile           |
 | EndPoint Url          | \AtomPie\Boundary\Core\Dispatch\IProvideUrl |
 
 Notice that some interfaces inherit from sub interfaces. For example 
 IAmRequest inherits IHaveHttpMethod, IHaveUrl, IHaveTimeOut, IHaveParams,
 IHaveHeaders, IHaveContent. So if you would like to use only some
 part of Request functionality you can type hint sub interface.
-
 
 To inject global object type hint it in EndPoint parameter. 
 See example below.
@@ -121,69 +120,127 @@ Global objects can be injected into __build factory methods as well.
 Notice that __build method has param IAmApplicationConfig $oConfig which is 
 auto injected during UserRepository injection into EndPoint.
 
-## Custom dependency via providers
+## Global contract fillers
 
-There is also other way to add dependencies. It is via providers.
-Create provider class. Example below.
+Injecting dependencies by strong typing parameters is not the best
+way to handle dependency injection. Injecting dependencies this wat forces 
+the user to pass strongly defined class.
+
+In the example above you have to pass UserRepository in order to invoke
+the EndPoint. If you would like to replace UserRepository with some other
+implementation you would have to extend UserRepository and change its behaviour.
+
+Much better way is to inject dependencies by referencing its interface, 
+for example UserRepositoryInterface.
 
 ```php
-class UserRepositoryProvider
-{
-    public function provide(IAmApplicationConfig $oConfig)
+
+interface UserRepositoryInterface {
+    public function load();
+}
+
+class UserRepository implements UserRepositoryInterface
     {
-        return new UserRepository(
-            $oConfig->mysqlHost,
-            $oConfig->mysqlDatabase,
-            $oConfig->mysqlUser,
-            $oConfig->mysqlPassword);
+        /**
+         * @var DatabaseInterface
+         */
+        private $oDatabase;
+
+        public function __construct($sHost, $sDatabase, $sUser, $sPassword)
+        {
+            $oDatabase = new Database(
+                $sHost,
+                $sDatabase,
+                $sUser,
+                $sPassword
+            );
+            
+            $this->oDatabase = $oDatabase;
+        }
+
+        public function load()
+        {
+            return $this->oDatabase->query(' Sql goes hehe...');
+        }
+        
+        public static function __build(IAmApplicationConfig $oConfig)
+        {
+             return new UserRepository(
+                        $oConfig->mysqlHost,
+                        $oConfig->mysqlDatabase,
+                        $oConfig->mysqlUser,
+                        $oConfig->mysqlPassword);
+        }
+}
+```
+
+This way it would be easier to replace UserRepository implementation with
+any other class class that implements UserRepositoryInterface.
+
+EndPoint in this example would look like this. It will type hint interface
+"UserRepositoryInterface" not the class itself.
+
+```php
+class User {
+
+    /**
+     * @Client(ContentType="application/json")
+     * @EndPoint(Method="POST", ContentType="application/json")
+     */
+    public function load(UserRepositoryInterface $userRepo) {
+        // TODO use $userRepo here
     }
 }
 ```
 
-Create dependency trait. It describes where the provider should be injected.
-For example UserDependency defines that for method load if you add
-parameter UserRepository it will run UserRepositoryProvider that provides
-class UserRepository. Notice that $oConfig if injected by the framework
-as it is a global variable that no provider in the application can deliver without
-referencing the global dependency injection container. This way application is
-still not touching the framework.
+As you know many classes can implement UserRepositoryInterface. So we must
+define what class should be injected when UserRepositoryInterface is required.
+To do so well need to pass so called contract filler into framework configuration.
+
+It will tell the framework what it means to inject UserRepositoryInterface class.
+
+Below is an example of contract filler class. It must implement IAmContractDependency.
+Method provideContractDependencies() must return a map array with keys as interface
+names and values as classes implementing that interface.
 
 ```php
-    trait UserDependency
+class ContractsFiller implements IAmContractDependency
     {
-        public function __dependency()
+        /**
+         * Returns array of services that will fill
+         * the contract/interface in form of
+         *
+         * [
+         *     Interface::class => Service::class
+         * ]
+         *
+         * @return array
+         */
+        public function provideContractDependencies()
         {
-
-            $oProvider = new UserRepositoryProvider();
-
             return [
-                'load' => [  // Method name
-                    UserRepository::class => // Type hint
-                        /**
-                         * @singleton
-                         */
-                        function (IAmApplicationConfig $oConfig) use ($oProvider) {
-                            return $oProvider->provide($oConfig); // Dependency provider
-                        },
-                ]
+                UserRepositoryInterface::class => UserRepository::class
             ];
         }
     }
 ```
 
-Finally apply trait to your application class.
+Then pass it to FrameworkConfig in .atompie/boot.php.
 
 ```php
-class User {
-
-    use UserDependency
-    
-    /**
-     * @Client(ContentType="application/json")
-     * @EndPoint(Method="POST", ContentType="application/json")
+/*
+     * Return framework config
      */
-    public function load(UserRepository $userRepo) {
-        // TODO use $userRepo here
-    }
-}
+    return new FrameworkConfig(
+        "Hello"
+        , new EndPointConfig($oEndPointsNamespaces)
+        , new ConfigSwitcher(ProductionConfig::class)
+        , $oEnvironment
+        , [ // Contract fillers
+            new ContractsFiller()
+        ]
+    );
 ```
+
+This way all UserRepositoryInterface dependencies will be resolved to
+UserRepository class.
