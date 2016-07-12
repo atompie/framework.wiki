@@ -1,7 +1,6 @@
 # Bootstrapping
 
-Bootstrapping is the process of starting your application through
-framework.
+Bootstrapping is the process of starting your application through framework.
 
 It consists of the following steps:
 
