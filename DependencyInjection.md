@@ -123,7 +123,7 @@ auto injected during UserRepository injection into EndPoint.
 ## Global contract fillers
 
 Injecting dependencies by strong typing parameters is not the best
-way to handle dependency injection. Injecting dependencies this wat forces 
+way to handle dependency injection. Injecting dependencies this way forces 
 the user to pass strongly defined class.
 
 In the example above you have to pass UserRepository in order to invoke
@@ -198,34 +198,7 @@ define what class should be injected when UserRepositoryInterface is required.
 To do so well need to pass so called contract filler into framework configuration.
 
 It will tell the framework what it means to inject UserRepositoryInterface class.
-
-Below is an example of contract filler class. It must implement IAmContractDependency.
-Method provideContractDependencies() must return a map array with keys as interface
-names and values as classes implementing that interface.
-
-```php
-class ContractsFiller implements IAmContractDependency
-    {
-        /**
-         * Returns array of services that will fill
-         * the contract/interface in form of
-         *
-         * [
-         *     Interface::class => Service::class
-         * ]
-         *
-         * @return array
-         */
-        public function provideContractDependencies()
-        {
-            return [
-                UserRepositoryInterface::class => UserRepository::class
-            ];
-        }
-    }
-```
-
-Then pass it to FrameworkConfig in .atompie/boot.php.
+In order to define contract filler pass it to FrameworkConfig in .atompie/boot.php.
 
 ```php
 /*
@@ -237,10 +210,70 @@ Then pass it to FrameworkConfig in .atompie/boot.php.
         , new ConfigSwitcher(ProductionConfig::class)
         , $oEnvironment
         , [ // Contract fillers
-            new ContractsFiller()
+            (new Contract(UserRepositoryInterface::class))
+                ->fillBy(UserRepository::class)
         ]
     );
 ```
 
 This way all UserRepositoryInterface dependencies will be resolved to
 UserRepository class.
+
+## Constrained contract fillers
+
+If you would like to define different contract fillers for each EndPoint
+class or even method you can constrain contract fillers the following way.
+
+```php
+    (new Contract(UserRepositoryInterface::class))
+         ->fillBy(UserRepository::class)
+         ->forClass(EndPoint::class)
+```
+
+or to constrain it to endpoint method.
+
+```php
+    (new Contract(UserRepositoryInterface::class))
+         ->fillBy(UserRepository::class)
+         ->forClassAndMethod(EndPoint::class, 'methodName')
+```
+
+and pass it to FrameworkConfig
+
+```php
+/*
+     * Return framework config
+     */
+    return new FrameworkConfig(
+        "Hello"
+        , new EndPointConfig($oEndPointsNamespaces)
+        , new ConfigSwitcher(ProductionConfig::class)
+        , $oEnvironment
+        , [ // Contract fillers
+            (new Contract(UserRepositoryInterface::class))
+                ->fillBy(UserRepository::class)
+                ->forClassAndMethod(EndPoint::class, 'methodName')
+        ]
+    );
+```
+
+## Contract fillers inheritance
+
+If you define contract fillers the following way:
+
+```php
+    [
+        
+        (new Contract(UserRepositoryInterface::class))
+         ->fillBy(UserRepository1::class)
+        
+        , (new Contract(UserRepositoryInterface::class))
+         ->fillBy(UserRepository2::class)
+         ->forClassAndMethod(EndPoint::class, 'methodName')
+         
+    ]
+```
+
+All injections of type UserRepositoryInterface will be filled by UserRepository1::class
+except injection in method 'methodName' in EndPoint class. It will be filled by 
+UserRepository2::class.

@@ -187,5 +187,17 @@ To understand how the config file is build go to [Application Configuration](App
 Fourth parameter is environment variable. Just pass it to Framework config.
  
 Fifth parameter is array of contract fillers. This parameter regards [dependency injection](DependencyInjection).
+Please read more about contract fillers in [dependency injection](DependencyInjection).
+
+Sixth parameter regards middleware implementation.
+ 
+Seventh parameter is a set of content fillers. It is not used if you use AtomPie as
+micro-framework. However if you intend to extend its functionality to handle GUI
+requests you may need to pass content processors here. An example of content processor
+is a class that handles requests that download files. In order to do that EndPoint can
+return File class that is picked by content processor and instead of returning json 
+serialized object it interprets it and returns file content. 
+
+
 
  
