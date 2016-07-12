@@ -6,8 +6,8 @@ write application for adults and we take param age.
 
 Age has some invariant features such as:
 
- # It should be integer
- # It should be greater then 0
+ * It should be integer
+ * It should be greater then 0
  
 This validation can be called type validation or invariants of type Age.
 
