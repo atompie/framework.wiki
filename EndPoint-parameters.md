@@ -11,7 +11,7 @@ use AtomPie\Web\Boundary\IHaveHeaders;
 
 class Calculator {
     /**
-     * @EndPoint(Method="POST", ContentType="application/json")
+     * @EndPoint(Method="GET", ContentType="application/json")
      */
     public function divide($number1, $number2) {
         return $number1/number2;
@@ -40,22 +40,6 @@ class Calculator {
 
 To read more about dependency injection such as IHaveHeaders objects
 read [dependency injection section](DependencyInjection)
-
-Some frequent functionality can be used by annotating the endpoint. 
-For example if you want to be sure that client (e.g. browser) accepts 
-json content annotate method with @Client.
-
-```php
-class Calculator {
-    /**
-     * @Client(Accept="application/json")
-     * @EndPoint(Method="POST", ContentType="application/json")
-     */
-    public function divide($number1, $number2) {
-       return $number1 / $number2;
-    }
-}
-```
 
 ### Errors ###
 
