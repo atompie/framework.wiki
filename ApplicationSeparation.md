@@ -1,13 +1,11 @@
 # Application separation
 
-We propose to separate in different folders framework bootstrapping files 
-and application classes. 
+We propose to separate framework bootstrapping files and application classes in different folders. 
 
 Alter running 
 
 > php composer.phar create-project --stability=dev --prefer-dist atompie/project
 
-you will get a scaffold for you new project. Notice that there are two folders.
-"Application" folder is intended to hold application files. While "Framework"
-holds framework bootstrapping. Please do not put any application class into 
-Framework folder.
+you will get a scaffold for you new project. Notice that there is only src folder.
+It is intended to hold application files. Other bootstrapping files are in .atompie folder. 
+Please do not put any application class into .atompie folder.
