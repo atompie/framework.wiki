@@ -20,7 +20,7 @@ just create folder .atompie and save file boot.php into this folder.
 Index.php file is located inside framework in vendor folder in AtomPie/System/Public
 folder. You can point you browser to index.php and application will start.
 No need to configure virtual hosts inside apache to start working with framework. 
-When you'll finish your development you cat configure apache virtual host to point to
+When you'll finish your development you can configure apache virtual host to point to
 index.php file. 
 
 ## Boot file
