@@ -12,4 +12,4 @@ Please do not put any application class into .atompie folder.
 
 # Index.php file
 
-AtomPie does not need you to create index.php file to start your application. Folder .atompie has file boot.php where you define framework configuration. To understand how it works read [bootstrapping](Bootstrap) section.
+AtomPie does not need you to create index.php file to start your application. Folder .atompie has file boot.php where you define framework configuration. To understand how it works read [bootstrapping](Bootstrapping) section.
