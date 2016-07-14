@@ -14,7 +14,7 @@ class Calculator {
         return $number1/number2;
     }
 }
-
+```
 For example if you pass wrong parameters to divide endpoint, e.g. number2 as 0. Division by zero error will be raised and status will change to 500 Internal Server Error and html error description will be sent.
 Above example defines response as application/json so json serialized exception will be sent instead of html error page. 
 
