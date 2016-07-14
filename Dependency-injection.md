@@ -59,8 +59,8 @@ Despite global objects developer can create custom objects that can be
 referenced in EndPoints.
 
 Example below shows a custom repository class that we would like to 
-inject into EndPoint. It requires $sHost, $sDatabase, $sUser, $sPassword.
-It has one method load that will be used in EndPoint.
+inject into EndPoint. It requires $sHost, $sDatabase, $sUser, $sPassword. in its contructor.
+It has one method _load_ that will be used in EndPoint.
 
 ```php
 namespace Example\Repository\MySql {
@@ -196,6 +196,12 @@ class User {
 As you know many classes can implement UserRepositoryInterface. So we must
 define what class should be injected when UserRepositoryInterface is required.
 To do so well need to pass so called contract filler into framework configuration.
+
+```php
+  // This is the way to define contract filler.
+  (new Contract(UserRepositoryInterface::class))
+  ->fillBy(UserRepository::class)
+```
 
 It will tell the framework what it means to inject UserRepositoryInterface class.
 In order to define contract filler pass it to FrameworkConfig in .atompie/boot.php.
