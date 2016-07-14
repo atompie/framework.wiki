@@ -1,17 +1,17 @@
 # EndPoint parameters
 
-### Request parameters ###
+# Request parameters
 
-Passing request params to the endpoint is as easy as defining endpoint parameters.
+Passing request params to the endpoint is as easy as defining method parameters.
 Parameter should not be type hint. Parameter name must be the same as 
-request parameter.
+request parameter name.
 
 ```php
 use AtomPie\Web\Boundary\IHaveHeaders;
 
 class Calculator {
     /**
-     * @EndPoint(Method="GET", ContentType="application/json")
+     * @EndPoint(ContentType="application/json")
      */
     public function divide($number1, $number2) {
         return $number1/number2;
@@ -19,9 +19,30 @@ class Calculator {
 }
 ```
 
-### Request headers ###
+Type Calculator.divide?number1=2&nubmer1=4 into browser to pass parameters to EndPoint.
 
-Headers can be handled by [injecting](DependencyInjection) request object. To do so type hint your
+# Optional parameters
+
+Optional parameters are defined as nullable. There is an example that shows how to define optional parameter name. 
+
+```php
+use AtomPie\Web\Boundary\IHaveHeaders;
+
+class Hello {
+    /**
+     * @EndPoint(ContentType="application/json")
+     */
+    public function world($name = null) {
+
+        $name = ($name ===null) ? "Adam" : $name;
+        return 'Hello world. I am '.$name;
+    }
+}
+```
+
+# Request headers
+
+Headers can be handled by [injecting](Dependency-injection) request object. To do so type hint your
 endpoint variable with interface IHaveHeaders, e.g.
 
 ```php
@@ -29,7 +50,7 @@ use AtomPie\Web\Boundary\IHaveHeaders;
 
 class Calculator {
     /**
-     * @EndPoint(Method="POST", ContentType="application/json")
+     * @EndPoint(ContentType="application/json")
      */
     public function divide($number1, $number2, IHaveHeaders $requestHeaders) {
         $header = $requestHeaders->getHeader('Accept');
@@ -39,25 +60,5 @@ class Calculator {
 ```
 
 To read more about dependency injection such as IHaveHeaders objects
-read [dependency injection section](DependencyInjection)
-
-### Errors ###
-
-Errors and exceptions that occur in EndPoints will change the response
-status form 200 OK to 500 Internal Server Error. 
-
-For example if you pass wrong parameters to divide endpoint, e.g. number2 
-as 0. Division by zero error will be raised and status will change to 
-500 Internal Server Error. and json serialized exception will be sent. 
-
-```json
-{
-    "number1": 1,
-    "number2": 0
-}
-```
-
-Some errors may change status to different statuses. For example passing
-wrong EndPoint class or method will result in status 404 Not Found being 
-sent. 
+read [dependency injection section](Dependency-injection)
 
