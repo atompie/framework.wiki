@@ -44,5 +44,12 @@ Micro-framework should:
 Any other functionality should be handled by framework-agnostic composer 
 packages.
 
-Go to [manual](Content)
+# Manual index
+
+* [Application separation](ApplicationSeparation)
+* [Bootstrapping framework](Bootstrapping)
+* [EndPoints](EndPoints)
+* [EndPoint annotations](EndPoint-annotations)
+* [Dependency injection](Dependency-injection)
+* [Parameter validation](ParameterValidation)
 
