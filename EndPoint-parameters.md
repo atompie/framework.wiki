@@ -1,14 +1,10 @@
 # EndPoint parameters
 
-# Request parameters
-
 Passing request params to the endpoint is as easy as defining method parameters.
 Parameter should not be type hint. Parameter name must be the same as 
 request parameter name.
 
 ```php
-use AtomPie\Web\Boundary\IHaveHeaders;
-
 class Calculator {
     /**
      * @EndPoint(ContentType="application/json")
@@ -26,8 +22,6 @@ Type Calculator.divide?number1=2&nubmer1=4 into browser to pass parameters to En
 Optional parameters are defined as nullable. There is an example that shows how to define optional parameter name. 
 
 ```php
-use AtomPie\Web\Boundary\IHaveHeaders;
-
 class Hello {
     /**
      * @EndPoint(ContentType="application/json")
