@@ -46,10 +46,11 @@ packages.
 
 # Manual index
 
-* [Application separation](ApplicationSeparation)
+* [Application separation](Application-separation)
 * [Bootstrapping framework](Bootstrapping)
+* [Application configuration](Application-config)
 * [EndPoints](EndPoints)
 * [EndPoint annotations](EndPoint-annotations)
 * [Dependency injection](Dependency-injection)
-* [Parameter validation](ParameterValidation)
+* [Parameter validation](Parameter-validation)
 
