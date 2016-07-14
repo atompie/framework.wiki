@@ -36,10 +36,9 @@ Micro-framework should:
 
  * be separated from application core
  * expose application methods to the web.
- * be data format agnostic. That means it allows communication in 
-   different forms such as: JSON, XML, CLI params, Web request params 
+ * allow communication in different forms such as: JSON, XML, CLI params, Web request params 
    without major change in code.
- * inject dependent object.
+ * inject dependent objects as parameters.
  * handle different configuration files.
 
 Any other functionality should be handled by framework-agnostic composer 
