@@ -6,9 +6,7 @@ request parameter name.
 
 ```php
 class Calculator {
-    /**
-     * @EndPoint(ContentType="application/json")
-     */
+
     public function divide($number1, $number2) {
         return $number1/number2;
     }
@@ -23,9 +21,7 @@ Optional parameters are defined as nullable. There is an example that shows how 
 
 ```php
 class Hello {
-    /**
-     * @EndPoint(ContentType="application/json")
-     */
+
     public function world($name = null) {
 
         $name = ($name ===null) ? "Adam" : $name;
@@ -43,9 +39,7 @@ endpoint variable with interface IHaveHeaders, e.g.
 use AtomPie\Web\Boundary\IHaveHeaders;
 
 class Calculator {
-    /**
-     * @EndPoint(ContentType="application/json")
-     */
+
     public function divide($number1, $number2, IHaveHeaders $requestHeaders) {
         $header = $requestHeaders->getHeader('Accept');
         return $header->getValue();

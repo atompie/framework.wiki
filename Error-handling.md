@@ -7,9 +7,7 @@ Example
 
 ```php
 class Calculator {
-    /**
-     * @EndPoint(ContentType="application/json")
-     */
+
     public function divide($number1, $number2) {
         return $number1/number2;
     }
