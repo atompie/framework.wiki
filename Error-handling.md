@@ -30,27 +30,29 @@ Some errors may change status to different statuses. For example passing wrong E
 
 ## Custom error handling
 
-You can create your own error handler. In order to do so pass class that implements AtomPie\Boundary\System\IHandleException interface to FrameworkConfig. Configure framework in index file.
+You can create your own error handler. In order to do so pass class that implements AtomPie\Boundary\System\IHandleException interface to FrameworkConfig. Configure framework in index file. After bootstrapping you will not be able to change FrameworkConfig object.
 
 Example
 
 ```php
 class MyErrorRender implements \AtomPie\Boundary\System\IHandleException  {
 
-    public function handleException(\Exception $oException, \AtomPie\Web\Boundary\IRecognizeMediaType $oContentType)
+    public function handleException(\Exception $exception, \AtomPie\Web\Boundary\IRecognizeMediaType $contentType)
     {
         // TODO: Implement handleException() method.
     }
 } 
 
-$oConfig = new FrameworkConfig(
+$config = new FrameworkConfig(
     realpath(__DIR__ . '/../EndPoints'),
     "Main"
 );
-$oConfig->setErrorRenderer(new MyErrorRender());
+$config->setErrorRenderer(new MyErrorRender());
 
 // The rest of your index.php file
 ```
+
+Notice that handleException method takes 2 parameters. Exception and ContentType. You will need ContentType to find what type of response your code should return. Remember to resturn json encoded exceptions if your client accepts only json content or the endpoint it set to response as json.
 
  
 
