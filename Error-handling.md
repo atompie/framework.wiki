@@ -52,7 +52,7 @@ $config->setErrorRenderer(new MyErrorRender());
 // The rest of your index.php file
 ```
 
-Notice that handleException method takes 2 parameters. Exception and ContentType. You will need ContentType to find what type of response your code should return. Remember to resturn json encoded exceptions if your client accepts only json content or the endpoint it set to response as json.
+Notice that handleException method takes 2 parameters. Exception and ContentType. Exception holds the information on error. This is the content for your error page. Whereas ContentType you will need to find what type of response your code should return. Remember to return json encoded exceptions if your client accepts only json content or the endpoint it set to response as json.
 
  
 
