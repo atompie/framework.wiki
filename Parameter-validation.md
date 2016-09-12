@@ -87,3 +87,7 @@ class EndPoint {
     }
 }
 ```
+
+# How it works
+
+When request reaches you EndPoint checkAge method dependency injection is invoked in order to inject Age object. System checks if EndPoint is configured to use custom injection function or __build factory method [see dependency injection for more details.]. It this case __build factory method is used. Notice that__build method has $age typeless parameter. That means that during invocation parameter age will be injected into this method. AtomPie framework has a tree like dependency injection model. So if object requires another object you can use dependency injection as well. 
