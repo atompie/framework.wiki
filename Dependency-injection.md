@@ -188,12 +188,13 @@ class User {
 
 As you know many classes can implement UserRepositoryInterface. So we must
 define what class should be injected when UserRepositoryInterface is required.
-To do so well need to define so called contract filler into endpoint configuration.
+To do so we need to define so called contract filler into endpoint configuration.
 
 ```php
 return function (EndPoint $endPoint) {
   // This is the way to define contract filler.
-  $endpoint->onContract(UserRepositoryInterface::class)
+  $endpoint
+    ->onContract(UserRepositoryInterface::class)
     ->fillBy(UserRepository::class);
 }
 ```
